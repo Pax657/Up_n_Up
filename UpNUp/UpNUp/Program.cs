@@ -5,7 +5,7 @@ public class Program
 {
     static void Main(string[] args)
     {
-        GameLoop game = new GameLoop();
+        FixedGameLoop game = new FixedGameLoop();
         game.Run();
     }
 }
