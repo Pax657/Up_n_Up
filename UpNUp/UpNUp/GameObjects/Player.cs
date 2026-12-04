@@ -7,9 +7,10 @@ public class Player
 {
     private const int spriteSize = 32;
     public Vector2 Position { get; set; }
-    public float Speed { get; set; } = 150;
-    public float JumpForce { get; set; } = 100;
-    private float gravity = 200;
+    public float Speed { get; set; } = 750;
+    public float JumpForce { get; set; } = 50;
+    private float gravity = 140;
+    private float velocityY = 0;
 
     public Player(Vector2 position)
     {
@@ -26,9 +27,9 @@ public class Player
         {
             Position = new Vector2(Position.X + Speed * deltaTime, Position.Y);
         }
-        if (Raylib.IsKeyPressed(KeyboardKey.Space))
+        if (Raylib.IsKeyPressed(KeyboardKey.Space) && Position.Y >= 650)
         {
-            Position = new Vector2(Position.X, Position.Y - JumpForce);
+            velocityY = -JumpForce; // Apply jump force
         }
     }
 
@@ -36,14 +37,15 @@ public class Player
 
     public void Update(float deltaTime)
     {
-        ReadInput(deltaTime);
 
         // Apply gravity
-        Position = new Vector2(Position.X, Position.Y + (float)(gravity * deltaTime));
+        velocityY += gravity * deltaTime;
+        Position = new Vector2(Position.X, Position.Y + velocityY);
         // Check for ground collision
         if (Position.Y > 650) // Assuming ground is at y=650
         {
             Position = new Vector2(Position.X, 650);
+            velocityY = 0; // Stop falling
         }
     }
 
