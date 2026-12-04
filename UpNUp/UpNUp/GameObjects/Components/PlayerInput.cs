@@ -2,9 +2,16 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace UpNUp.GameObjects.Components
+namespace UpNUp.GameObjects.Components;
+
+public class PlayerInput : IInputComponent
 {
-    internal class PlayerInput
+    public PlayerInput()
     {
+
+    }
+    public void Input()
+    {
+        throw new NotImplementedException();
     }
 }
