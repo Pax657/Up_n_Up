@@ -5,7 +5,7 @@ namespace UpNUp.GameObjects;
 
 public class Player
 {
-    private const int spriteSize = 64;
+    private const int spriteSize = 32;
     public Vector2 Position { get; set; }
     public float Speed { get; set; } = 150;
     public float JumpForce { get; set; } = 100;
@@ -41,9 +41,9 @@ public class Player
         // Apply gravity
         Position = new Vector2(Position.X, Position.Y + (float)(gravity * deltaTime));
         // Check for ground collision
-        if (Position.Y > 500) // Assuming ground is at y=500
+        if (Position.Y > 650) // Assuming ground is at y=650
         {
-            Position = new Vector2(Position.X, 500);
+            Position = new Vector2(Position.X, 650);
         }
     }
 
