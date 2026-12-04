@@ -7,8 +7,8 @@ namespace UpNUp;
 public class GameLoop
 {
     private const int FPS = 60;
-    private int screenWidth = 1920;
-    private int screenHeight = 1080;
+    private int screenWidth = 1080;
+    private int screenHeight = 720;
     private Player player;
 
     public void Run()
@@ -22,7 +22,7 @@ public class GameLoop
             float deltaTime = (float)(currentTime - lastTime);
             lastTime = currentTime;
 
-            ReadInput();
+            ReadInput(deltaTime);
             Update(deltaTime);
             Render();
         }
@@ -36,9 +36,9 @@ public class GameLoop
         player = new Player(new Vector2(100, 1000));
     }
 
-    private void ReadInput()
+    private void ReadInput(float deltaTime)
     {
-        player.ReadInput();
+        player.ReadInput(deltaTime);
     }
 
     private void Update(float deltaTime)
@@ -59,6 +59,8 @@ public class GameLoop
 
         //render fps counter
         RenderFpsCounter();
+
+        Raylib.EndDrawing();
     }
 
     private void RenderFpsCounter()
@@ -70,7 +72,7 @@ public class GameLoop
         int textWidth = Raylib.MeasureText($"FPS: {fps}", fpsFontSize);
 
         int x = screenWidth - textWidth - fpsMargin;
-        int y = screenHeight + 12;
+        int y = fpsMargin;
         Raylib.DrawText($"FPS: {fps}", x, y, fpsFontSize, Color.Green);
 
     }
