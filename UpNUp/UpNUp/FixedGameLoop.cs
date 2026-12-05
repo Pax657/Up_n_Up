@@ -1,6 +1,6 @@
 ﻿using System.Numerics;
 using Raylib_cs;
-using UpNUp.GameObjects;
+using UpNUp.GameObjects.Characters;
 
 namespace UpNUp;
 
@@ -42,19 +42,20 @@ public class FixedGameLoop
 
     public void FixedUpdate(float fixedDeltaTime)
     {
-        player.Update(fixedDeltaTime);
+        player.FixedUpdate(fixedDeltaTime);
     }
 
     private void Init()
     {
         Raylib.InitWindow(screenWidth, screenHeight, "Up N Up");
         Raylib.SetTargetFPS(FPS);
-        player = new Player(new Vector2(100, 1000));
+
+        player = new Player(new Vector2(100, 650), this);
     }
 
     private void ReadInput(float deltaTime)
     {
-        player.ReadInput(deltaTime);
+        player.Input();
     }
 
     private void Update(float deltaTime)

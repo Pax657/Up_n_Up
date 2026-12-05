@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace UpNUp.GameObjects.Components;
+namespace UpNUp.GameObjects;
 
 public interface IGameObject
 {

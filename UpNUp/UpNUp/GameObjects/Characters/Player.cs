@@ -1,23 +1,23 @@
 ﻿using Raylib_cs;
 using System.Numerics;
+using UpNUp.GameObjects.Components;
 
-namespace UpNUp.GameObjects;
+namespace UpNUp.GameObjects.Characters;
 
-public class Player
+public class Player : CharacterGameObject
 {
-    private const int spriteSize = 32;
-    public Vector2 Position { get; set; }
-    public float Speed { get; set; } = 750;
-    public float JumpForce { get; set; } = 50;
-    private float gravity = 140;
-    private float velocityY = 0;
+    public float Speed { get; set; } = 300;
+    public float JumpForce { get; set; } = 600;
+    private float gravity = 1500;
 
-    public Player(Vector2 position)
+    public Player(Vector2 position, FixedGameLoop parent) : base(parent)
     {
-        Position = position;
+        InputComponent = new PlayerInput(this); //lee el input del jugador
+        MoveComponent = new PlayerMovement(position, Speed, JumpForce, gravity, this); //lee el input y aplica el movimiento al jugador
+        RenderComponent = new PlayerRender(this); //renderiza al jugador en la pantalla
     }
 
-    public void ReadInput(float deltaTime)
+    /*public void ReadInput(float deltaTime)
     {
         if (Raylib.IsKeyDown(KeyboardKey.A))
         {
@@ -32,7 +32,7 @@ public class Player
             velocityY = -JumpForce; // Apply jump force
         }
     }
-
+    
     private double time = Raylib.GetTime();
 
     public void Update(float deltaTime)
@@ -53,4 +53,5 @@ public class Player
     {
         Raylib.DrawRectangle((int)Position.X, (int)Position.Y, spriteSize, spriteSize, Color.Red);
     }
+    */
 }

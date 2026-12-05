@@ -11,5 +11,5 @@ public interface IMoveComponent
     public Vector2 Position { get; }
     public float Speed { get; }
 
-    public void Move(float deltaTime);
+    public void Move(float fixedDeltaTime); //fixedDeltaTime para las físicas
 }

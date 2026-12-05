@@ -1,17 +1,39 @@
-﻿using System;
+﻿using Raylib_cs;
+using System;
 using System.Collections.Generic;
+using System.Numerics;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 
 namespace UpNUp.GameObjects.Components;
-
-public class PlayerInput : IInputComponent
+//Vamos a leer del teclado y venir con la información de movimiento y salto para el PlayerMovement
+public class PlayerInput : CharacterComponent, IInputComponent
 {
-    public PlayerInput()
+    public PlayerInput(CharacterGameObject owner) : base(owner)
     {
 
     }
+
+    public float MoveDirection { get; set; } //esto se va a leer en el PlayerMovement
+    public bool JumpPressed { get; set; } //esto se va a leer en el PlayerMovement
+
     public void Input()
     {
-        throw new NotImplementedException();
+        float direction = 0; //evitamos que el personaje se mueva si no se presiona ninguna tecla
+
+        if (Raylib.IsKeyDown(KeyboardKey.A))
+        {
+            direction = -1;
+        }
+        if (Raylib.IsKeyDown(KeyboardKey.D))
+        {
+            direction = 1;
+        }
+        MoveDirection = direction;
+
+        if (Raylib.IsKeyPressed(KeyboardKey.Space))
+        { 
+            JumpPressed = true;
+        }
     }
 }

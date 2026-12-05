@@ -1,17 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using UpNUp.GameObjects.Components;
 
-namespace UpNUp.GameObjects.Components;
+namespace UpNUp.GameObjects;
 
 public class CharacterGameObject : IGameObject
 {
     public IInputComponent InputComponent { get; set; }
     public IRenderComponent RenderComponent { get; set; }
     public IMoveComponent MoveComponent { get; set; }
-    public GameLoop parent { get; private set; }
+    public FixedGameLoop Parent { get; private set; }
 
-    public CharacterGameObject(GameLoop Parent)
+    public CharacterGameObject(FixedGameLoop parent)
     {
         Parent = parent;
     }
