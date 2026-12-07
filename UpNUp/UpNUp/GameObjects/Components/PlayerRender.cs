@@ -6,10 +6,10 @@ using System.Text;
 
 namespace UpNUp.GameObjects.Components;
 //Esta clase se encarga de renderizar al jugador en la pantalla, cambiar por sprites
-public class PlayerRender : CharacterComponent, IRenderComponent
+public class CubeRender : CharacterComponent, IRenderComponent
 {
     private const int SpriteSize = 32;
-    public PlayerRender(CharacterGameObject owner) : base(owner)
+    public CubeRender(CharacterGameObject owner) : base(owner)
     {
 
     }

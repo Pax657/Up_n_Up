@@ -14,6 +14,6 @@ public class Player : CharacterGameObject
     {
         InputComponent = new PlayerInput(this); //lee el input del jugador
         MoveComponent = new PlayerMovement(position, Speed, JumpForce, gravity, this); //lee el input y aplica el movimiento al jugador
-        RenderComponent = new PlayerRender(this); //renderiza al jugador en la pantalla
+        RenderComponent = new CubeRender(this); //renderiza al jugador en la pantalla
     }
 }
