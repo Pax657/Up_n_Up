@@ -9,14 +9,15 @@ namespace UpNUp.GameObjects.Components;
 public class CubeRender : CharacterComponent, IRenderComponent
 {
     private const int SpriteSize = 32;
-    public CubeRender(CharacterGameObject owner) : base(owner)
+    private Color color;
+    public CubeRender(CharacterGameObject owner, Color color) : base(owner)
     {
-
+        this.color = color;
     }
     public void Render()
     {
         if (Owner.MoveComponent is null) return; //verificamos que el MoveComponent existe
         Vector2 pos = Owner.MoveComponent.Position;
-        Raylib.DrawRectangle((int)pos.X, (int)pos.Y, SpriteSize, SpriteSize, Raylib_cs.Color.Red);
+        Raylib.DrawRectangle((int)pos.X, (int)pos.Y, SpriteSize, SpriteSize, color);
     }
 }

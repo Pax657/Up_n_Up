@@ -1,5 +1,6 @@
 ﻿using System.Numerics;
 using Raylib_cs;
+using UpNUp.GameObjects;
 using UpNUp.GameObjects.Characters;
 
 namespace UpNUp;
@@ -9,7 +10,9 @@ public class FixedGameLoop
     private const int FPS = 60;
     private int screenWidth = 1080;
     private int screenHeight = 720;
-    private Player player;
+
+    //Lista para los gameobjects y no tener que llamar uno a uno
+    private List<IGameObject> gameObjects = new List<IGameObject>();
 
     public void Run()
     {
@@ -42,7 +45,10 @@ public class FixedGameLoop
 
     public void FixedUpdate(float fixedDeltaTime)
     {
-        player.FixedUpdate(fixedDeltaTime);
+        foreach(var obj in gameObjects)
+        {
+            obj.FixedUpdate(fixedDeltaTime);
+        }
     }
 
     private void Init()
@@ -50,17 +56,24 @@ public class FixedGameLoop
         Raylib.InitWindow(screenWidth, screenHeight, "Up N Up");
         Raylib.SetTargetFPS(FPS);
 
-        player = new Player(new Vector2(100, 650), this);
+        gameObjects.Add(new Player(new Vector2(100, 650), this));
+        gameObjects.Add(new BasicEnemy(new Vector2(400, 650), this));
     }
 
     private void ReadInput(float deltaTime)
     {
-        player.Input();
+        foreach (var obj in gameObjects)
+        {
+            obj.Input();
+        }
     }
 
     private void Update(float deltaTime)
     {
-        player.Update(deltaTime);
+        foreach (var obj in gameObjects)
+        {
+            obj.Update(deltaTime);
+        }   
     }
 
     private void Render()
@@ -71,8 +84,11 @@ public class FixedGameLoop
         //clear the screen
         Raylib.ClearBackground(Color.Black);
 
-        //draw the player
-        player.Render();
+        //draw the gameobjects
+        foreach (var obj in gameObjects)
+        {
+            obj.Render();
+        }
 
         //render fps counter
         RenderFpsCounter();
