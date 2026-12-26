@@ -70,6 +70,10 @@ public class PlayerMovement : CharacterComponent, IMoveComponent
                 Position = new Vector2(b.X + b.Width, Position.Y);
             }
         }
+
+        //colisiones con el tamaño de la pantalla
+        float maxX = Owner.Parent.ScreenWidth - size;
+        Position = new Vector2(Math.Clamp(Position.X, 0, maxX), Position.Y);
     }
 
     private void VerticalCollision()

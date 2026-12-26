@@ -12,6 +12,8 @@ public class FixedGameLoop
     private int screenWidth = 1080;
     private int screenHeight = 720;
 
+    public int ScreenWidth => screenWidth; //para poder acceder al valor sin modificarlo
+
     //Lista para los gameobjects y no tener que llamar uno a uno
     private List<IGameObject> gameObjects = new List<IGameObject>();
 
