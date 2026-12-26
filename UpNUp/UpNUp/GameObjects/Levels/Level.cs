@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using UpNUp.GameObjects.Characters;
 
 namespace UpNUp.GameObjects.Levels;
 

@@ -1,7 +1,9 @@
 ﻿using System.Numerics;
+using System.Security.Cryptography.X509Certificates;
 using Raylib_cs;
 using UpNUp.GameObjects;
 using UpNUp.GameObjects.Characters;
+using UpNUp.GameObjects.Characters.Enemies;
 using UpNUp.GameObjects.Levels;
 
 namespace UpNUp;
@@ -18,6 +20,7 @@ public class FixedGameLoop
     private List<IGameObject> gameObjects = new List<IGameObject>();
 
     public Level Level { get; private set; }
+    public Player Player { get; private set; }
 
     public void Run()
     {
@@ -54,6 +57,9 @@ public class FixedGameLoop
         {
             obj.FixedUpdate(fixedDeltaTime);
         }
+
+        CheckPlayerEnemyCollision();
+        gameObjects.RemoveAll(o => !o.IsActive); //eliminamos todos los que no estén activos
     }
 
     private void Init()
@@ -61,9 +67,14 @@ public class FixedGameLoop
         Raylib.InitWindow(screenWidth, screenHeight, "Up N Up");
         Raylib.SetTargetFPS(FPS);
 
+        //NIVEL
         Level = new Level();
+        
+        //JUGADOR
+        Player = new Player(new Vector2(100, 450), this);
+        gameObjects.Add(Player);
 
-        gameObjects.Add(new Player(new Vector2(100, 450), this));
+        //ENEMIGOS
         gameObjects.Add(new BasicEnemy(new Vector2(400, 450), this));
     }
 
@@ -103,6 +114,29 @@ public class FixedGameLoop
         RenderFpsCounter();
 
         Raylib.EndDrawing();
+    }
+
+    private void CheckPlayerEnemyCollision()
+    {
+        foreach(var enemy in gameObjects.OfType<Enemy>())
+        {
+            if (!enemy.IsActive) continue;
+            if (!Raylib.CheckCollisionRecs(Player.Bounds, enemy.Bounds)) continue; //comprobamos SI NO SE TOCAN
+
+            bool falling = Player.MoveComponent.VelocityY > 0;
+            float playerFeet = Player.Bounds.Y + Player.Bounds.Height;
+            bool stomp = playerFeet <= enemy.Bounds.Y + enemy.Bounds.Height / 2; //comprobamos sólo la mitad superior. Evita caer y matar de lado
+
+            if(falling && stomp)
+            {
+                enemy.IsActive = false; //muere el enemigo
+                Player.MoveComponent.Bounce(400); //el jugador rebota un poco
+            }
+            else
+            {
+                Player.IsActive = false; //CAMBIAR POR FUNCION RECIBIR DAÑO
+            }
+        }
     }
 
     private void RenderFpsCounter()

@@ -1,5 +1,4 @@
 ﻿using System.Numerics;
-using UpNUp.GameObjects.Characters;
 using UpNUp.GameObjects.Levels;
 namespace UpNUp.GameObjects.Components;
 
@@ -14,6 +13,8 @@ public class PlayerMovement : CharacterComponent, IMoveComponent
     public float JumpForce { get; set; }
     public float Gravity { get; set; }
     public bool IsGrounded { get; private set; }
+    public float Size => size;
+    public float VelocityY => velocityY;
 
     public PlayerMovement(Vector2 Position, float Speed, float JumpForce, float Gravity, CharacterGameObject owner) : base(owner)
     {
@@ -98,5 +99,11 @@ public class PlayerMovement : CharacterComponent, IMoveComponent
 
             velocityY = 0;
         }
+    }
+
+    public void Bounce(float force)
+    {
+        velocityY = -force; //negativo, va arriba
+        IsGrounded = false;
     }
 }

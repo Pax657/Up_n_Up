@@ -1,6 +1,6 @@
 ﻿using Raylib_cs;
 
-namespace UpNUp.GameObjects.Characters;
+namespace UpNUp.GameObjects.Levels;
 
 public class Platform
 {

@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Raylib_cs;
 using UpNUp.GameObjects.Components;
 
 namespace UpNUp.GameObjects;
@@ -11,7 +9,7 @@ public class CharacterGameObject : IGameObject
     public IRenderComponent RenderComponent { get; set; }
     public IMoveComponent MoveComponent { get; set; }
     public FixedGameLoop Parent { get; private set; }
-
+    public bool IsActive { get; set; } = true;
     public CharacterGameObject(FixedGameLoop parent)
     {
         Parent = parent;
@@ -33,5 +31,15 @@ public class CharacterGameObject : IGameObject
     public void Render()
     {
         RenderComponent?.Render();
+    }
+
+    //los límites del cuerpo del personaje
+    public Rectangle Bounds
+    {
+        get
+        {
+            var m = MoveComponent;
+            return new Rectangle(m.Position.X, m.Position.Y, m.Size, m.Size);
+        }
     }
 }

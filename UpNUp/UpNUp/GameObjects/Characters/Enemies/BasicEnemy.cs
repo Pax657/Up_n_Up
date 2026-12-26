@@ -2,9 +2,9 @@
 using System.Numerics;
 using UpNUp.GameObjects.Components;
 
-namespace UpNUp.GameObjects.Characters;
+namespace UpNUp.GameObjects.Characters.Enemies;
 
-public class BasicEnemy : CharacterGameObject
+public class BasicEnemy : Enemy
 {
     public float Speed { get; set; } = 150;
     public float JumpForce { get; set; } = 0;
