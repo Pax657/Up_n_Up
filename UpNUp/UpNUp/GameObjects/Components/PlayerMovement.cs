@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Text;
-
+﻿using System.Numerics;
+using UpNUp.GameObjects.Characters;
+using UpNUp.GameObjects.Levels;
 namespace UpNUp.GameObjects.Components;
 
 //Vamos a leer de PlayerInput y vamos a mover al personaje
 public class PlayerMovement : CharacterComponent, IMoveComponent
 {
-    private const float GroundY = 650; //quitar luego, es solo para probar el salto
+    private const float size = 32; //debe ser el mismo tamaño que en el renderer
     private float velocityY = 0;
 
     public Vector2 Position { get; private set; }
@@ -17,6 +14,7 @@ public class PlayerMovement : CharacterComponent, IMoveComponent
     public float JumpForce { get; set; }
     public float Gravity { get; set; }
     public bool IsGrounded { get; private set; }
+
     public PlayerMovement(Vector2 Position, float Speed, float JumpForce, float Gravity, CharacterGameObject owner) : base(owner)
     {
         this.Position = Position;
@@ -33,20 +31,68 @@ public class PlayerMovement : CharacterComponent, IMoveComponent
         if(input != null && input.JumpPressed){
             if (IsGrounded)
             {
-                velocityY = -JumpForce; // Apply jump force
+                velocityY = -JumpForce; //Aplicamos la fuerza del salto en negativo para subir
                 IsGrounded = false;
             }
-            input.JumpPressed = false; // Reset jump input after processing
+            input.JumpPressed = false; //Reseteamos el salto
         }
 
-        velocityY += Gravity * fixedDeltaTime; // Apply gravity
-        Position += new Vector2(velocityX, velocityY) * fixedDeltaTime;
+        velocityY += Gravity * fixedDeltaTime; //Gravedad
 
-        if(Position.Y >= GroundY) // Check for ground collision
+        //comprobamos horizontal
+        Position += new Vector2(velocityX * fixedDeltaTime, 0);
+        HorizontalCollision(velocityX);
+
+        //comprobamos vectical
+        Position += new Vector2(0, velocityY * fixedDeltaTime);
+        VerticalCollision();
+    }
+    
+    private bool Overlaps(Platform platform)
+    {
+        var b = platform.Bounds; //vamos a comprobar estar dentro de la plataforma
+        return (Position.X < b.X + b.Width) && (Position.X + size > b.X) && (Position.Y < b.Y + b.Height) && (Position.Y + size > b.Y);
+    }
+
+    private void HorizontalCollision(float velocityX)
+    {
+        foreach(var platform in Owner.Parent.Level.Platforms)
         {
-            Position = new Vector2(Position.X, GroundY);
-            velocityY = 0; // Stop falling
-            IsGrounded = true;
+            if (!Overlaps(platform)) continue;
+
+            var b = platform.Bounds;
+            if(velocityX > 0) //de izquierda a derecha, nos pegamos a izquierda
+            {
+                Position = new Vector2(b.X - size, Position.Y);
+            }
+            else if(velocityX < 0) //de derecha a izquierda, nos pegamos a derecha
+            {
+                Position = new Vector2(b.X + b.Width, Position.Y);
+            }
         }
-    }  
+    }
+
+    private void VerticalCollision()
+    {
+        IsGrounded = false;
+
+        foreach (var platform in Owner.Parent.Level.Platforms)
+        {
+            if (!Overlaps(platform)) continue;
+
+            var b = platform.Bounds;
+
+            if(velocityY > 0) //si caemos, aterrizamos encima
+            {
+                Position = new Vector2(Position.X, b.Y - size);
+                IsGrounded = true;
+            }
+            else if(velocityY < 0) //si nos chocamos encima, perdemos velocidadY y caemos
+            {
+                Position = new Vector2(Position.X, b.Y + b.Height);
+            }
+
+            velocityY = 0;
+        }
+    }
 }

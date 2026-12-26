@@ -2,6 +2,7 @@
 using Raylib_cs;
 using UpNUp.GameObjects;
 using UpNUp.GameObjects.Characters;
+using UpNUp.GameObjects.Levels;
 
 namespace UpNUp;
 
@@ -13,6 +14,8 @@ public class FixedGameLoop
 
     //Lista para los gameobjects y no tener que llamar uno a uno
     private List<IGameObject> gameObjects = new List<IGameObject>();
+
+    public Level Level { get; private set; }
 
     public void Run()
     {
@@ -56,8 +59,10 @@ public class FixedGameLoop
         Raylib.InitWindow(screenWidth, screenHeight, "Up N Up");
         Raylib.SetTargetFPS(FPS);
 
-        gameObjects.Add(new Player(new Vector2(100, 650), this));
-        gameObjects.Add(new BasicEnemy(new Vector2(400, 650), this));
+        Level = new Level();
+
+        gameObjects.Add(new Player(new Vector2(100, 450), this));
+        gameObjects.Add(new BasicEnemy(new Vector2(400, 450), this));
     }
 
     private void ReadInput(float deltaTime)
@@ -83,6 +88,8 @@ public class FixedGameLoop
 
         //clear the screen
         Raylib.ClearBackground(Color.Black);
+
+        Level.Render();
 
         //draw the gameobjects
         foreach (var obj in gameObjects)
