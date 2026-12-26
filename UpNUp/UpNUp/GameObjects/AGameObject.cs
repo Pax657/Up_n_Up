@@ -3,14 +3,16 @@ using UpNUp.GameObjects.Components;
 
 namespace UpNUp.GameObjects;
 
-public class CharacterGameObject : IGameObject
+public class AGameObject : IGameObject
 {
     public IInputComponent InputComponent { get; set; }
     public IRenderComponent RenderComponent { get; set; }
     public IMoveComponent MoveComponent { get; set; }
+    public IDamageComponent DamageComponent { get; set; }
+    public LifeComponent LifeComponent { get; set; }
     public FixedGameLoop Parent { get; private set; }
     public bool IsActive { get; set; } = true;
-    public CharacterGameObject(FixedGameLoop parent)
+    public AGameObject(FixedGameLoop parent)
     {
         Parent = parent;
     }
@@ -31,6 +33,15 @@ public class CharacterGameObject : IGameObject
     public void Render()
     {
         RenderComponent?.Render();
+    }
+
+    public void Initialize()
+    {
+    }
+
+    public void Destroy()
+    {
+        IsActive = false;
     }
 
     //los límites del cuerpo del personaje

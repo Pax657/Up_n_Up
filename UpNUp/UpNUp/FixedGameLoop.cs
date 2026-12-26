@@ -78,6 +78,12 @@ public class FixedGameLoop
         gameObjects.Add(new BasicEnemy(new Vector2(400, 450), this));
     }
 
+    private void AddGameObject(IGameObject obj)
+    {
+        gameObjects.Add(obj);
+        obj.Initialize();
+    }
+
     private void ReadInput(float deltaTime)
     {
         foreach (var obj in gameObjects)
@@ -120,22 +126,12 @@ public class FixedGameLoop
     {
         foreach(var enemy in gameObjects.OfType<Enemy>())
         {
-            if (!enemy.IsActive) continue;
-            if (!Raylib.CheckCollisionRecs(Player.Bounds, enemy.Bounds)) continue; //comprobamos SI NO SE TOCAN
+            if (!Player.IsActive) return; //si jugador muerto, salir
+            if (!enemy.IsActive) continue; //si el enemigo NO está muerto, continuamos
 
-            bool falling = Player.MoveComponent.VelocityY > 0;
-            float playerFeet = Player.Bounds.Y + Player.Bounds.Height;
-            bool stomp = playerFeet <= enemy.Bounds.Y + enemy.Bounds.Height / 2; //comprobamos sólo la mitad superior. Evita caer y matar de lado
-
-            if(falling && stomp)
-            {
-                enemy.IsActive = false; //muere el enemigo
-                Player.MoveComponent.Bounce(400); //el jugador rebota un poco
-            }
-            else
-            {
-                Player.IsActive = false; //CAMBIAR POR FUNCION RECIBIR DAÑO
-            }
+            if (Player.DamageComponent.TryDealDamage(enemy) == true) continue; //se comprueba si el jugador pisa al enemigo
+            //si continuamos...
+            enemy.DamageComponent.TryDealDamage(Player); //el jugador sufre daño de contacto
         }
     }
 

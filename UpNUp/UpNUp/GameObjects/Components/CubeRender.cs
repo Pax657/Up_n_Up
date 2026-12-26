@@ -6,11 +6,10 @@ using System.Text;
 
 namespace UpNUp.GameObjects.Components;
 //Esta clase se encarga de renderizar al jugador en la pantalla, cambiar por sprites
-public class CubeRender : CharacterComponent, IRenderComponent
+public class CubeRender : AGameObjectComponent, IRenderComponent
 {
-    private const int SpriteSize = 32;
     private Color color;
-    public CubeRender(CharacterGameObject owner, Color color) : base(owner)
+    public CubeRender(AGameObject owner, Color color) : base(owner)
     {
         this.color = color;
     }
@@ -18,6 +17,6 @@ public class CubeRender : CharacterComponent, IRenderComponent
     {
         if (Owner.MoveComponent is null) return; //verificamos que el MoveComponent existe
         Vector2 pos = Owner.MoveComponent.Position;
-        Raylib.DrawRectangle((int)pos.X, (int)pos.Y, SpriteSize, SpriteSize, color);
+        Raylib.DrawRectangle((int)pos.X, (int)pos.Y, (int)Owner.MoveComponent.Size, (int)Owner.MoveComponent.Size, color);
     }
 }

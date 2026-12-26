@@ -4,11 +4,11 @@ using System.Text;
 
 namespace UpNUp.GameObjects.Components;
 
-public class InputEnemyPatrol : CharacterComponent, IInputComponent
+public class EnemyInput : AGameObjectComponent, IInputComponent
 {
     public float MoveDirection { get; set; }
     public bool JumpPressed { get; set; }
-    public InputEnemyPatrol(CharacterGameObject owner) : base(owner)
+    public EnemyInput(AGameObject owner) : base(owner)
     {
         MoveDirection = 1f; // Inicia moviéndose hacia la derecha
         JumpPressed = false;

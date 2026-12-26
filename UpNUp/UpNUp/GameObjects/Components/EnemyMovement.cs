@@ -1,0 +1,11 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Text;
+
+namespace UpNUp.GameObjects.Components;
+
+public class EnemyMovement : PlatformerMovement
+{
+    public EnemyMovement(Vector2 position, float speed, float jumpForce, float gravity, AGameObject owner) : base(position, speed, jumpForce, gravity, owner) { }
+}

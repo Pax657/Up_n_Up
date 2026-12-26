@@ -1,0 +1,111 @@
+﻿using System.Numerics;
+using UpNUp.GameObjects.Levels;
+namespace UpNUp.GameObjects.Components;
+
+//Vamos a leer de PlayerInput y vamos a mover al personaje
+public class PlatformerMovement : AGameObjectComponent, IMoveComponent
+{
+    private const float size = 32; //debe ser el mismo tamaño que en el renderer
+    private float velocityY = 0;
+
+    public Vector2 Position { get; private set; }
+    public float Speed { get; set; }
+    public float JumpForce { get; set; }
+    public float Gravity { get; set; }
+    public bool IsGrounded { get; private set; }
+    public float Size => size;
+    public float VelocityY => velocityY;
+
+    public PlatformerMovement(Vector2 Position, float Speed, float JumpForce, float Gravity, AGameObject owner) : base(owner)
+    {
+        this.Position = Position;
+        this.Speed = Speed;
+        this.JumpForce = JumpForce;
+        this.Gravity = Gravity;
+    }
+
+    public void Move(float fixedDeltaTime)
+    {
+        IInputComponent input = Owner.InputComponent;
+        float velocityX = input.MoveDirection * Speed;
+
+        if (input != null && input.JumpPressed)
+        {
+            if (IsGrounded)
+            {
+                velocityY = -JumpForce; //Aplicamos la fuerza del salto en negativo para subir
+                IsGrounded = false;
+            }
+            input.JumpPressed = false; //Reseteamos el salto
+        }
+
+        velocityY += Gravity * fixedDeltaTime; //Gravedad
+
+        //comprobamos horizontal
+        Position += new Vector2(velocityX * fixedDeltaTime, 0);
+        HorizontalCollision(velocityX);
+
+        //comprobamos vectical
+        Position += new Vector2(0, velocityY * fixedDeltaTime);
+        VerticalCollision();
+    }
+
+    private bool Overlaps(Platform platform)
+    {
+        var b = platform.Bounds; //vamos a comprobar estar dentro de la plataforma
+        return (Position.X < b.X + b.Width) && (Position.X + size > b.X) && (Position.Y < b.Y + b.Height) && (Position.Y + size > b.Y);
+    }
+
+    private void HorizontalCollision(float velocityX)
+    {
+        foreach (var platform in Owner.Parent.Level.Platforms)
+        {
+            if (!Overlaps(platform)) continue;
+
+            var b = platform.Bounds;
+            if (velocityX > 0) //de izquierda a derecha, nos pegamos a izquierda
+            {
+                Position = new Vector2(b.X - size, Position.Y);
+            }
+            else if (velocityX < 0) //de derecha a izquierda, nos pegamos a derecha
+            {
+                Position = new Vector2(b.X + b.Width, Position.Y);
+            }
+        }
+
+        //colisiones con el tamaño de la pantalla
+        float maxX = Owner.Parent.ScreenWidth - size;
+        Position = new Vector2(Math.Clamp(Position.X, 0, maxX), Position.Y);
+    }
+
+    private void VerticalCollision()
+    {
+        IsGrounded = false;
+
+        foreach (var platform in Owner.Parent.Level.Platforms)
+        {
+            if (!Overlaps(platform)) continue;
+
+            var b = platform.Bounds;
+
+            if (velocityY > 0) //si caemos, aterrizamos encima
+            {
+                Position = new Vector2(Position.X, b.Y - size);
+                IsGrounded = true;
+            }
+            else if (velocityY < 0) //si nos chocamos encima, perdemos velocidadY y caemos
+            {
+                Position = new Vector2(Position.X, b.Y + b.Height);
+            }
+
+            velocityY = 0;
+        }
+    }
+
+    public void Bounce(float force)
+    {
+        velocityY = -force; //negativo, va arriba
+        IsGrounded = false;
+    }
+}
+

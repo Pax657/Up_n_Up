@@ -7,6 +7,8 @@ namespace UpNUp.GameObjects;
 public interface IGameObject
 {
     public bool IsActive { get; set; }
+    public void Initialize();
+    public void Destroy();
     public void Input();
     public void Update(float deltaTime);
     public void FixedUpdate(float fixedDeltaTime);

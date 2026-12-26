@@ -7,9 +7,9 @@ using System.Text;
 
 namespace UpNUp.GameObjects.Components;
 //Vamos a leer del teclado y venir con la información de movimiento y salto para el PlayerMovement
-public class PlayerInput : CharacterComponent, IInputComponent
+public class PlayerInput : AGameObjectComponent, IInputComponent
 {
-    public PlayerInput(CharacterGameObject owner) : base(owner)
+    public PlayerInput(AGameObject owner) : base(owner)
     {
 
     }

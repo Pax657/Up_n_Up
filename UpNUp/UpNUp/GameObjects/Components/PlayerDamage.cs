@@ -1,0 +1,38 @@
+﻿using Raylib_cs;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace UpNUp.GameObjects.Components;
+
+public class PlayerDamage : AGameObjectComponent, IDamageComponent
+{
+    public int Damage { get; }
+    public PlayerDamage(int damage, AGameObject owner) : base(owner)
+    {
+        Damage = damage;
+    }
+
+    public bool TryDealDamage(AGameObject target)
+    {
+        var move = Owner.MoveComponent;
+        if (move is null || target.LifeComponent is null) return false; //si no tiene vida, ignora
+        if(!Raylib.CheckCollisionRecs(Owner.Bounds, target.Bounds)) return false; //si no colisionan, ignorar
+
+        bool falling = move.VelocityY > 0;
+        float feet = Owner.Bounds.Y + Owner.Bounds.Height; //la parte de abajo del personaje
+        bool stomp = feet <= target.Bounds.Y + target.Bounds.Height / 2; //solo la mitad de arriba
+
+        if (!falling && !stomp) return false;
+        
+        DealDamage(target.LifeComponent);
+        move.Bounce(400);
+        return true;
+        
+    }
+
+    public void DealDamage(LifeComponent targetLife)
+    {
+        targetLife.TakeDamage(Damage);
+    }
+}
