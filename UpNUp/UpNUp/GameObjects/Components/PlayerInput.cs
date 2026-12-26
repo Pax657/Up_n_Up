@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.Intrinsics.X86;
 using System.Text;
+using UpNUp.GameObjects.Components.Interfaces;
 
 namespace UpNUp.GameObjects.Components;
 //Vamos a leer del teclado y venir con la información de movimiento y salto para el PlayerMovement

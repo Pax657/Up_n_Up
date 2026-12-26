@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using UpNUp.GameObjects.Components.Interfaces;
 using UpNUp.GameObjects.Levels;
 namespace UpNUp.GameObjects.Components;
 

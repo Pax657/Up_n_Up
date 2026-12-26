@@ -1,4 +1,4 @@
-﻿namespace UpNUp.GameObjects.Components;
+﻿namespace UpNUp.GameObjects.Components.Interfaces;
 
 public interface IDamageComponent
 {

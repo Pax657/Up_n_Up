@@ -1,4 +1,5 @@
 ﻿using Raylib_cs;
+using UpNUp.GameObjects.Components.Interfaces;
 
 namespace UpNUp.GameObjects.Components;
 

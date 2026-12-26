@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using UpNUp.GameObjects.Components.Interfaces;
 
 namespace UpNUp.GameObjects.Components;
 //Esta clase se encarga de renderizar al jugador en la pantalla, cambiar por sprites
