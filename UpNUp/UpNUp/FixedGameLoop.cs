@@ -19,7 +19,7 @@ public class FixedGameLoop
     //Lista para los gameobjects y no tener que llamar uno a uno
     private List<IGameObject> gameObjects = new List<IGameObject>();
 
-    public Level Level { get; private set; }
+    public LevelGenerator levelGenerator { get; private set; }
     public Player Player { get; private set; }
 
     public void Run()
@@ -59,6 +59,7 @@ public class FixedGameLoop
         }
 
         CheckPlayerEnemyCollision();
+        CheckPlayerNextLevel();
         gameObjects.RemoveAll(o => !o.IsActive); //eliminamos todos los que no estén activos
     }
 
@@ -68,14 +69,14 @@ public class FixedGameLoop
         Raylib.SetTargetFPS(FPS);
 
         //NIVEL
-        Level = new Level();
+        levelGenerator = new LevelGenerator(this);
         
         //JUGADOR
         Player = new Player(new Vector2(100, 450), this);
         gameObjects.Add(Player);
 
         //ENEMIGOS
-        gameObjects.Add(new BasicEnemy(new Vector2(400, 450), this));
+        gameObjects.AddRange(levelGenerator.getEnemies());
     }
 
     private void AddGameObject(IGameObject obj)
@@ -108,7 +109,7 @@ public class FixedGameLoop
         //clear the screen
         Raylib.ClearBackground(Color.Black);
 
-        Level.Render();
+        levelGenerator.Render();
 
         //draw the gameobjects
         foreach (var obj in gameObjects)
@@ -122,6 +123,7 @@ public class FixedGameLoop
         Raylib.EndDrawing();
     }
 
+    //EVENTO
     private void CheckPlayerEnemyCollision()
     {
         foreach(var enemy in gameObjects.OfType<Enemy>())
@@ -133,6 +135,34 @@ public class FixedGameLoop
             //si continuamos...
             enemy.DamageComponent.TryDealDamage(Player); //el jugador sufre daño de contacto
         }
+    }
+
+    //EVENTO
+    private void CheckPlayerNextLevel()
+    {
+        if (!Player.IsActive) return; //si jugador muerto, salir
+
+        //Qué margen dejamos para que se detecte que el jugador ha salido de la pantalla
+        int offset = 0;
+
+        //Con qué altitud empieza el jugador en el nuevo nivel
+        int extraJump = 80;
+
+        if (Player.MoveComponent.Position.Y <= offset)
+        {
+            levelGenerator.generateNewRandomLevel(0);
+            ClearOldEnemiesAddNewEnemies();
+            Player.MoveComponent.Position = new Vector2(Player.MoveComponent.Position.X, screenHeight - extraJump);
+        }
+
+
+    }
+
+    //Elimina los anteriores enemigos y añade los nuevos
+    private void ClearOldEnemiesAddNewEnemies()
+    {
+        gameObjects.RemoveAll(item => item is Enemy);
+        gameObjects.AddRange(levelGenerator.getEnemies());
     }
 
     private void RenderFpsCounter()

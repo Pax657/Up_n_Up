@@ -9,7 +9,7 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
     private const float size = 32; //debe ser el mismo tamaño que en el renderer
     private float velocityY = 0;
 
-    public Vector2 Position { get; private set; }
+    public Vector2 Position { get; set; }
     public float Speed { get; set; }
     public float JumpForce { get; set; }
     public float Gravity { get; set; }
@@ -59,7 +59,7 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
 
     private void HorizontalCollision(float velocityX)
     {
-        foreach (var platform in Owner.Parent.Level.Platforms)
+        foreach (var platform in Owner.Parent.levelGenerator.Platforms)
         {
             if (!Overlaps(platform)) continue;
 
@@ -83,7 +83,7 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
     {
         IsGrounded = false;
 
-        foreach (var platform in Owner.Parent.Level.Platforms)
+        foreach (var platform in Owner.Parent.levelGenerator.Platforms)
         {
             if (!Overlaps(platform)) continue;
 

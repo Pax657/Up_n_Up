@@ -6,21 +6,51 @@ namespace UpNUp.GameObjects.Levels
 {
     internal class Displays
     {
-
-        private List<LevelDisplay> _displays { get; } = new List<LevelDisplay>();
+        //Una clase que se dedica a guardar todas las cadenas de todos los niveles según su nivel de dificultad
+        private List<LevelDisplay> displaysLevel0 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel1 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel2 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel3 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel4 { get; } = new List<LevelDisplay>();
 
         public Displays()
         {
-            _displays.Add(new LevelDisplay(0, display0));
-            _displays.Add(new LevelDisplay(0, display1));
+            displaysLevel0.Add(new LevelDisplay(display0_0));
+            displaysLevel0.Add(new LevelDisplay(display0_1));
         }
 
-        public LevelDisplay getDisplay(int i)
+        public LevelDisplay getDisplay(int i, int dificultad)
         {
-            return _displays[i];
+            switch (dificultad)
+            {
+                case 0:
+                    if (displaysLevel0[i] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel0[i];
+                case 1:
+                    if (displaysLevel1[i] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel1[i];
+                case 2:
+                    if (displaysLevel2[i] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel2[i];
+                case 3:
+                    if (displaysLevel3[i] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel3[i];
+                case 4:
+                    if (displaysLevel4[i] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel4[i];
+                default:
+                    return displaysLevel0[i];
+            }
         }
 
-        private string[] display0 = 
+        //El primer número indica el nivel de dificultad, el segundo el id del display
+        //De este modo, el display número 5 del nivel de dificultad 3 sería así: display3_5
+        private string[] display0_0 = 
         ["000000000000000000000000000",
         "0PPPPP000000000000000000000",
         "000000000000000000000000000",
@@ -29,19 +59,21 @@ namespace UpNUp.GameObjects.Levels
         "000000000000000000000000000",
         "000000000000PPPPPP000000000",
         "000000000000000000000000000",
-        "000000000000000000000000000",
+        "00000E000000000000000000000",
         "0000PPPPP000000000000000000",
         "000000000000000000000000000",
         "000000000000000000000000000",
         "00000000000000000000PPPPPPP",
         "000PPPPP0000000000000000000",
         "000000000000000000000000000",
+        "0000000000000000000PPPPP000",
+        "0000000E0000000000000000000",
         "PPPPPPPPPPPPPPPPPPPPPPPPPPP"];
 
-        private string[] display1 =
+        private string[] display0_1 =
         ["000000000000000000000000000",
         "0PPPPP000000000000000000000",
-        "000000000000000000000000000",
+        "00000000000000000PPPPPP0000",
         "000000000000000000000000000",
         "000000000000000000000PPPPP0",
         "000000000000000000000000000",
@@ -50,9 +82,11 @@ namespace UpNUp.GameObjects.Levels
         "000000000000000000000000000",
         "0000PPPPP000000000000000000",
         "000000000000000000000000000",
-        "000000000000000000000000000",
+        "PPP000000000000000000000000",
         "00000000000000000000PPPPPPP",
         "000PPPPP0000000000000000000",
+        "000000000000000000000000000",
+        "0000000000000000000PPPPP000",
         "000000000000000000000000000",
         "PPPPPPPPPPPPPPPPPPPPPPPPPPP"];
     }

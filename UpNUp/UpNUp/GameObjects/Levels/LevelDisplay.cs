@@ -6,16 +6,14 @@ namespace UpNUp.GameObjects.Levels
 {
     internal class LevelDisplay
     {
-        private int difficulty;
+        //Una cadena que contiene toda la información del nivel
         private string[] display;
 
-        public LevelDisplay(int _difficulty, string[] _display)
+        public LevelDisplay(string[] _display)
         {
-            difficulty = _difficulty;
             display = _display;
         }
 
-        public int getDifficulty { get { return difficulty; } }
         public string[] getDisplay { get { return display; } }
     }
 }
