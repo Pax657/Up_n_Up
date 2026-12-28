@@ -17,6 +17,7 @@ public class PlayerInput : AGameObjectComponent, IInputComponent
 
     public float MoveDirection { get; set; } //esto se va a leer en el PlayerMovement
     public bool JumpPressed { get; set; } //esto se va a leer en el PlayerMovement
+    public bool JumpKeyDown { get; set; }
 
     public void Input()
     {
@@ -35,6 +36,17 @@ public class PlayerInput : AGameObjectComponent, IInputComponent
         if (Raylib.IsKeyPressed(KeyboardKey.Space))
         { 
             JumpPressed = true;
+        }
+
+        if (Raylib.IsKeyDown(KeyboardKey.Space))
+        {
+            JumpKeyDown = true;
+        }
+
+        if (Raylib.IsKeyReleased(KeyboardKey.Space))
+        {
+            JumpPressed = false;
+            JumpKeyDown = false;
         }
     }
 }

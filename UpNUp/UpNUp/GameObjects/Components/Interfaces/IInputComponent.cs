@@ -8,5 +8,6 @@ public interface IInputComponent
 {
     float MoveDirection { get; set; } //esto se va a leer en el MoveComponent
     bool JumpPressed { get; set; } //esto se va a leer en el MoveComponent
+    bool JumpKeyDown{ get; set; }
     void Input();
 }

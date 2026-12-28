@@ -11,6 +11,7 @@ public class EnemyInput : AGameObjectComponent, IInputComponent
     public bool JumpPressed { get; set; }
 
     private String[] currentDisplay { get; set; }
+    public bool JumpKeyDown { get; set; }
 
     public EnemyInput(AGameObject owner, String[] _currentDisplay) : base(owner)
     {
@@ -26,7 +27,6 @@ public class EnemyInput : AGameObjectComponent, IInputComponent
         int casillaY = (int) Owner.MoveComponent.Position.Y / 40;
 
         char[] lineBelow = currentDisplay[casillaY + 1].ToCharArray();
-        Console.WriteLine(casillaX);
 
         if (casillaX > 25) // Si llega al borde derecho, cambia de dirección
         {

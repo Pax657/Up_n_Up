@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using System.Runtime.Intrinsics.X86;
 using UpNUp.GameObjects.Components.Interfaces;
 using UpNUp.GameObjects.Levels;
 namespace UpNUp.GameObjects.Components;
@@ -17,6 +18,8 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
     public float Size => size;
     public float VelocityY => velocityY;
 
+    public bool Jumping;
+
     public PlatformerMovement(Vector2 Position, float Speed, float JumpForce, float Gravity, AGameObject owner) : base(owner)
     {
         this.Position = Position;
@@ -34,10 +37,34 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
         {
             if (IsGrounded)
             {
-                velocityY = -JumpForce; //Aplicamos la fuerza del salto en negativo para subir
+                Jumping = true;
                 IsGrounded = false;
             }
-            input.JumpPressed = false; //Reseteamos el salto
+        }
+
+        if (input != null && input.JumpKeyDown)
+        {
+            if (Jumping)
+            {
+                if (!(velocityY <= -JumpForce))
+                {
+                    velocityY -= 150;
+                }
+                else
+                {
+                    velocityY += 150;
+                    Jumping = false;
+                }
+            }            
+        }
+
+        if (!input.JumpKeyDown)
+        {
+            if(Jumping == true)
+            {
+                velocityY += 150;
+                Jumping = false;
+            }    
         }
 
         velocityY += Gravity * fixedDeltaTime; //Gravedad
