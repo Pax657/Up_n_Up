@@ -16,12 +16,15 @@ namespace UpNUp.GameObjects.Levels
 
         private FixedGameLoop gameLoop;
 
+        private string[] currentDisplay;
+
 
         public LevelGenerator(FixedGameLoop gl)
         {
             displays = new Displays();
             gameLoop = gl;
             string[] nivelPrueba = displays.getDisplay(0, 0).getDisplay;
+            currentDisplay = nivelPrueba;
             createLevel(nivelPrueba);
         }
 
@@ -39,6 +42,7 @@ namespace UpNUp.GameObjects.Levels
             int anchoAcumulado = 0;
             int initialPlatformX = 0;
 
+            currentDisplay = nivel;
 
             for (int i = 0; i < nivel.Length; i++)
             {
@@ -74,7 +78,7 @@ namespace UpNUp.GameObjects.Levels
 
                     if (lineaActual[j] == 'E')
                     {
-                        Enemies.Add(new BasicEnemy(new Vector2(j * casillaMedida, i * casillaMedida), gameLoop));
+                        Enemies.Add(new BasicEnemy(new Vector2(j * casillaMedida, i * casillaMedida), gameLoop, currentDisplay));
                     }
                 }
             }
@@ -83,6 +87,11 @@ namespace UpNUp.GameObjects.Levels
         public List<Enemy> getEnemies()
         {
             return Enemies;
+        }
+
+        public string[] getCurrentDisplay()
+        {
+            return currentDisplay;
         }
 
         private int fixedWidth = 27;

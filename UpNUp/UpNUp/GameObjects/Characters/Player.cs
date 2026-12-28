@@ -7,7 +7,7 @@ namespace UpNUp.GameObjects.Characters;
 public class Player : AGameObject
 {
     public float Speed { get; set; } = 300;
-    public float JumpForce { get; set; } = 800;
+    public float JumpForce { get; set; } = 700;
     private float gravity = 1500;
 
     public Player(Vector2 position, FixedGameLoop parent) : base(parent)

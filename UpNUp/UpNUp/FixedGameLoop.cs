@@ -14,6 +14,8 @@ public class FixedGameLoop
     private int screenWidth = 1080;
     private int screenHeight = 720;
 
+    private string[] currentLevel;
+
     public int ScreenWidth => screenWidth; //para poder acceder al valor sin modificarlo
 
     //Lista para los gameobjects y no tener que llamar uno a uno
@@ -77,6 +79,9 @@ public class FixedGameLoop
 
         //ENEMIGOS
         gameObjects.AddRange(levelGenerator.getEnemies());
+
+        //NIVEL ACTUAL
+        currentLevel = levelGenerator.getCurrentDisplay();
     }
 
     private void AddGameObject(IGameObject obj)
@@ -151,6 +156,7 @@ public class FixedGameLoop
         if (Player.MoveComponent.Position.Y <= offset)
         {
             levelGenerator.generateNewRandomLevel(0);
+            currentLevel = levelGenerator.getCurrentDisplay();
             ClearOldEnemiesAddNewEnemies();
             Player.MoveComponent.Position = new Vector2(Player.MoveComponent.Position.X, screenHeight - extraJump);
         }

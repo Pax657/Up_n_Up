@@ -9,19 +9,37 @@ public class EnemyInput : AGameObjectComponent, IInputComponent
 {
     public float MoveDirection { get; set; }
     public bool JumpPressed { get; set; }
-    public EnemyInput(AGameObject owner) : base(owner)
+
+    private String[] currentDisplay { get; set; }
+
+    public EnemyInput(AGameObject owner, String[] _currentDisplay) : base(owner)
     {
         MoveDirection = 1f; // Inicia moviéndose hacia la derecha
         JumpPressed = false;
+        currentDisplay = _currentDisplay;
     }
     public void Input()
     {
         float x = Owner.MoveComponent.Position.X;
-        if(x >= 1048) // Si llega al borde derecho, cambia de dirección
+
+        int casillaX = (int) Owner.MoveComponent.Position.X / 40;
+        int casillaY = (int) Owner.MoveComponent.Position.Y / 40;
+
+        char[] lineBelow = currentDisplay[casillaY + 1].ToCharArray();
+        Console.WriteLine(casillaX);
+
+        if (casillaX > 25) // Si llega al borde derecho, cambia de dirección
+        {
+            MoveDirection = -1f; // Mueve hacia la izquierda       
+        }
+        else if(lineBelow[casillaX + 1] != 'P') // Si llega al borde derecho de una plataforma, cambia de dirección
         {
             MoveDirection = -1f; // Mueve hacia la izquierda
         }
-        else if (x <= 0) // Si llega al borde izquierdo, cambia de dirección
+        else if (casillaX < 1) // Si llega al borde izquierdo, cambia de dirección
+        {
+            MoveDirection = 1f; // Mueve hacia la derecha
+        }else if(lineBelow[casillaX] != 'P')// Si llega al borde izquierdo de una plataforma, cambia de dirección
         {
             MoveDirection = 1f; // Mueve hacia la derecha
         }

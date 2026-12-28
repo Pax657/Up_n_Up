@@ -6,7 +6,7 @@ namespace UpNUp.GameObjects.Components;
 //Vamos a leer de PlayerInput y vamos a mover al personaje
 public class PlatformerMovement : AGameObjectComponent, IMoveComponent
 {
-    private const float size = 32; //debe ser el mismo tamaño que en el renderer
+    private const float size = 40; //debe ser el mismo tamaño que en el renderer
     private float velocityY = 0;
 
     public Vector2 Position { get; set; }
