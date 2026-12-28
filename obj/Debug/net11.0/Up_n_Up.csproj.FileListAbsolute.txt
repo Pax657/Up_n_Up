@@ -1,0 +1,5 @@
+C:\Users\friov\Documents\GitHub\Up_n_Up\obj\Debug\net11.0\Up_n_Up.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\friov\Documents\GitHub\Up_n_Up\obj\Debug\net11.0\Up_n_Up.AssemblyInfoInputs.cache
+C:\Users\friov\Documents\GitHub\Up_n_Up\obj\Debug\net11.0\Up_n_Up.AssemblyInfo.cs
+C:\Users\friov\Documents\GitHub\Up_n_Up\obj\Debug\net11.0\Up_n_Up.csproj.CoreCompileInputs.cache
+C:\Users\friov\Documents\GitHub\Up_n_Up\obj\Debug\net11.0\Up_n_Up.sourcelink.json
