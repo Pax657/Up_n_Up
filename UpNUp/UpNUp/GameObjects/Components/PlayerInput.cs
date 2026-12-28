@@ -45,7 +45,6 @@ public class PlayerInput : AGameObjectComponent, IInputComponent
 
         if (Raylib.IsKeyReleased(KeyboardKey.Space))
         {
-            JumpPressed = false;
             JumpKeyDown = false;
         }
     }

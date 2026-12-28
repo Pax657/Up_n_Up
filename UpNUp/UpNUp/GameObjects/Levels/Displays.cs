@@ -110,5 +110,5 @@ namespace UpNUp.GameObjects.Levels
         "000000000000000000000000000",
         "PPPPPPPPPPPPPPPPPPPPPPPPPPP"];
     
-    }
+}
 }

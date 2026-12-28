@@ -13,7 +13,7 @@ public class BasicEnemy : Enemy
     public BasicEnemy(Vector2 position, FixedGameLoop parent, string[] currentDisplay) : base(parent)
     {
         InputComponent = new EnemyInput(this, currentDisplay); //lee el input del enemigo
-        MoveComponent = new PlayerMovement(position, Speed, JumpForce, gravity, this); //lee el input y aplica el movimiento al enemigo
+        MoveComponent = new PlayerMovement(position, Speed, JumpForce, gravity, 0, this); //lee el input y aplica el movimiento al enemigo
         RenderComponent = new CubeRender(this, Raylib_cs.Color.Red); //renderiza al enemigo en la pantalla
         LifeComponent = new LifeComponent(2, this);
         DamageComponent = new EnemyDamage(1, this);

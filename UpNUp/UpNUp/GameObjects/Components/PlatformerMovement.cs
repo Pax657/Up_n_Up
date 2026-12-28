@@ -1,5 +1,6 @@
 ﻿using System.Numerics;
 using System.Runtime.Intrinsics.X86;
+using UpNUp.GameObjects.Characters;
 using UpNUp.GameObjects.Components.Interfaces;
 using UpNUp.GameObjects.Levels;
 namespace UpNUp.GameObjects.Components;
@@ -19,13 +20,17 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
     public float VelocityY => velocityY;
 
     public bool Jumping;
+    public int ExtraJumps;
+    public int currentExtraJumps;
 
-    public PlatformerMovement(Vector2 Position, float Speed, float JumpForce, float Gravity, AGameObject owner) : base(owner)
+    public PlatformerMovement(Vector2 Position, float Speed, float JumpForce, float Gravity, int ExtraJumps, AGameObject owner) : base(owner)
     {
         this.Position = Position;
         this.Speed = Speed;
         this.JumpForce = JumpForce;
         this.Gravity = Gravity;
+        this.ExtraJumps = ExtraJumps;
+        currentExtraJumps = ExtraJumps;
     }
 
     public void Move(float fixedDeltaTime)
@@ -35,10 +40,17 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
 
         if (input != null && input.JumpPressed)
         {
+            input.JumpPressed = false;
             if (IsGrounded)
             {
                 Jumping = true;
                 IsGrounded = false;
+            }
+            else if (currentExtraJumps > 0 && !IsGrounded)
+            {
+                Jumping = true;
+                velocityY = 0;
+                currentExtraJumps -= 1;
             }
         }
 
@@ -120,6 +132,7 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
             {
                 Position = new Vector2(Position.X, b.Y - size);
                 IsGrounded = true;
+                currentExtraJumps = ExtraJumps;
             }
             else if (velocityY < 0) //si nos chocamos encima, perdemos velocidadY y caemos
             {
