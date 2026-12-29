@@ -12,10 +12,10 @@ public class SpriteRender : AGameObjectComponent, IRenderComponent
     //TEMPORAL, ESTO HAY QUE RETOCARLO
     private Color color;
 
-    Texture2D sprite = Raylib.LoadTexture("assets/ole.png");
-    public SpriteRender(AGameObject owner, Color color) : base(owner)
+    Texture2D sprite;
+    public SpriteRender(AGameObject owner, Color color, String _sprite) : base(owner)
     {
-
+        sprite = Raylib.LoadTexture(_sprite);
         this.color = color;
     }
     public void Render()

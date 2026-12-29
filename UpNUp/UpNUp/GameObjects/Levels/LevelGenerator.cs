@@ -24,7 +24,7 @@ namespace UpNUp.GameObjects.Levels
         private Player player;
 
         //Número de items existentes
-        private int totalItems = 1;
+        private int totalItems = 2;
 
 
         public LevelGenerator(FixedGameLoop gl, Player _player)
@@ -107,7 +107,7 @@ namespace UpNUp.GameObjects.Levels
 
         private Item GenerateRandomItem(Vector2 pos)
         {
-            int dado = Random.Shared.Next(1, totalItems);
+            int dado = Random.Shared.Next(1, totalItems+1);
 
             switch (dado)
             {
