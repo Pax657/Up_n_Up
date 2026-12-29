@@ -23,12 +23,12 @@ public class EnemyInput : AGameObjectComponent, IInputComponent
     {
         float x = Owner.MoveComponent.Position.X;
 
-        int casillaX = (int) Owner.MoveComponent.Position.X / 40;
-        int casillaY = (int) Owner.MoveComponent.Position.Y / 40;
+        int casillaX = (int) Owner.MoveComponent.Position.X / 30;
+        int casillaY = (int) Owner.MoveComponent.Position.Y / 30;
 
         char[] lineBelow = currentDisplay[casillaY + 1].ToCharArray();
 
-        if (casillaX > 25) // Si llega al borde derecho, cambia de dirección
+        if (casillaX > 34) // Si llega al borde derecho, cambia de dirección
         {
             MoveDirection = -1f; // Mueve hacia la izquierda       
         }
@@ -36,7 +36,7 @@ public class EnemyInput : AGameObjectComponent, IInputComponent
         {
             MoveDirection = -1f; // Mueve hacia la izquierda
         }
-        else if (casillaX < 1) // Si llega al borde izquierdo, cambia de dirección
+        else if (casillaX <= 0) // Si llega al borde izquierdo, cambia de dirección
         {
             MoveDirection = 1f; // Mueve hacia la derecha
         }else if(lineBelow[casillaX] != 'P')// Si llega al borde izquierdo de una plataforma, cambia de dirección

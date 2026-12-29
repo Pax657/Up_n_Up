@@ -7,9 +7,9 @@ namespace UpNUp.GameObjects.Characters;
 public class Player : AGameObject
 {
     public float Speed { get; set; } = 300;
-    public float JumpForce { get; set; } = 700;
+    public float JumpForce { get; set; } = 600;
     private float gravity = 1500;
-    private int extraJumps { get; set; } = 1;
+    private int extraJumps { get; set; } = 2;
     private int maxLife { get; set; } = 1;
     private int maxDamage { get; set; } = 1;
 

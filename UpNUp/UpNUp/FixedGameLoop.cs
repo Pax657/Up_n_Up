@@ -6,6 +6,7 @@ using UpNUp.GameObjects.Characters;
 using UpNUp.GameObjects.Characters.Enemies;
 using UpNUp.GameObjects.Levels;
 
+
 namespace UpNUp;
 
 public class FixedGameLoop
@@ -62,6 +63,9 @@ public class FixedGameLoop
 
         CheckPlayerEnemyCollision();
         CheckPlayerNextLevel();
+
+        levelGenerator.Update();
+
         gameObjects.RemoveAll(o => !o.IsActive); //eliminamos todos los que no estén activos
     }
 
@@ -69,17 +73,17 @@ public class FixedGameLoop
     {
         Raylib.InitWindow(screenWidth, screenHeight, "Up N Up");
         Raylib.SetTargetFPS(FPS);
-
-        //NIVEL
-        levelGenerator = new LevelGenerator(this);
         
         //JUGADOR
-        Player = new Player(new Vector2(100, 450), this);
+        Player = new Player(new Vector2(100, screenHeight-30), this);
         gameObjects.Add(Player);
+
+        //NIVEL
+        levelGenerator = new LevelGenerator(this, Player);
 
         //ENEMIGOS
         gameObjects.AddRange(levelGenerator.getEnemies());
-
+        
         //NIVEL ACTUAL
         currentLevel = levelGenerator.getCurrentDisplay();
     }
