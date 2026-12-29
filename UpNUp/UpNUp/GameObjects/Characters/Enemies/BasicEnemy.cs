@@ -1,6 +1,7 @@
 ﻿using Raylib_cs;
 using System.Numerics;
 using UpNUp.GameObjects.Components;
+using UpNUp.GameObjects.Components.Enemies;
 
 namespace UpNUp.GameObjects.Characters.Enemies;
 

@@ -89,6 +89,9 @@ namespace UpNUp.GameObjects.Levels
                     if (lineaActual[j] == 'E')
                     {
                         Enemies.Add(new BasicEnemy(new Vector2(j * casillaMedida, i * casillaMedida), gameLoop, currentDisplay));
+                    } else if (lineaActual[j] == 'F')
+                    {
+                        Enemies.Add(new FlyEnemy(new Vector2(j * casillaMedida, i * casillaMedida), gameLoop, currentDisplay));
                     }
 
                     if (lineaActual[j] == 'I')

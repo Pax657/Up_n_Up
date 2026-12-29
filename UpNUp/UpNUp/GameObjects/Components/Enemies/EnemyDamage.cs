@@ -1,7 +1,7 @@
 ﻿using Raylib_cs;
 using UpNUp.GameObjects.Components.Interfaces;
 
-namespace UpNUp.GameObjects.Components;
+namespace UpNUp.GameObjects.Components.Enemies;
 
 public class EnemyDamage : AGameObjectComponent, IDamageComponent
 {

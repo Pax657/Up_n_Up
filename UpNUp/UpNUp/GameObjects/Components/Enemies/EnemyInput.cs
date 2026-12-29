@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UpNUp.GameObjects.Components.Interfaces;
 
-namespace UpNUp.GameObjects.Components;
+namespace UpNUp.GameObjects.Components.Enemies;
 
 public class EnemyInput : AGameObjectComponent, IInputComponent
 {
