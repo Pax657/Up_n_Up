@@ -43,7 +43,8 @@ namespace UpNUp.GameObjects.Levels
         {
             Platforms.Clear();
             Enemies.Clear();
-            item.Destroy();
+            
+            if(item!=null) item.Destroy();
 
             int dado = Random.Shared.Next(0, 2);
             createLevel(displays.getDisplay(dado, difficulty).getDisplay);
@@ -112,6 +113,8 @@ namespace UpNUp.GameObjects.Levels
             {
                 case 1:
                     return new Item01(gameLoop, player, pos);
+                case 2:
+                    return new Item02(gameLoop, player, pos);
                 default:
                     return new Item01(gameLoop, player, pos);
             }
@@ -135,7 +138,10 @@ namespace UpNUp.GameObjects.Levels
         public void Render()
         {
             foreach (var p in Platforms) p.Render();
-            if(item.IsActive) item.Render();
+            if (item != null)
+            {
+                if (item.IsActive) item.Render();
+            }        
         }
 
         //Mover a Torre

@@ -17,7 +17,7 @@ public class Player : AGameObject
     {
         InputComponent = new PlayerInput(this); //lee el input del jugador
         MoveComponent = new PlayerMovement(position, Speed, JumpForce, gravity, extraJumps, this); //lee el input y aplica el movimiento al jugador
-        RenderComponent = new CubeRender(this, Raylib_cs.Color.Blue); //renderiza al jugador en la pantalla
+        RenderComponent = new SpriteRender(this, Raylib_cs.Color.Blue); //renderiza al jugador en la pantalla
         LifeComponent = new LifeComponent(maxLife, this);
         DamageComponent = new PlayerDamage(maxDamage, this);
     }
