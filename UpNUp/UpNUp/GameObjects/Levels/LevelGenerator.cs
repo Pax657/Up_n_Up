@@ -138,7 +138,7 @@ namespace UpNUp.GameObjects.Levels
         public void Render()
         {
             foreach (var p in Platforms) p.Render();
-            if(item.IsActive) item.Render();
+            if (item != null && item.IsActive) item.Render();
         }
 
         //Mover a Torre

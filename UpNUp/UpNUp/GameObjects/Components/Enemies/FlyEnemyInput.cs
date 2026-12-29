@@ -23,15 +23,15 @@ public class FlyEnemyInput : AGameObjectComponent, IInputComponent
     }
     public void Input()
     {
-        int casillaX = (int) Owner.MoveComponent.Position.X / 40;
-        int casillaY = (int) Owner.MoveComponent.Position.Y / 40;
+        int casillaX = (int) Owner.MoveComponent.Position.X / 30;
+        int casillaY = (int) Owner.MoveComponent.Position.Y / 30;
 
         char[] lineNext = currentDisplay[casillaY].ToCharArray();
         
         Console.WriteLine(casillaX);
         if (MoveDirection > 0) // Si llega al borde derecho de una plataforma, cambia de dirección
         {
-            if ( casillaX + 1 >= lineNext.Length || lineNext[casillaX + 1] == 'P' || casillaX >= 25)
+            if ( casillaX + 1 >= lineNext.Length || lineNext[casillaX + 1] == 'P' || casillaX >= 34)
             {
                 MoveDirection = -1f; // Mueve hacia la izquierda
             }
