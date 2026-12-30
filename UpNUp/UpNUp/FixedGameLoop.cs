@@ -129,6 +129,8 @@ public class FixedGameLoop
         //render fps counter
         RenderFpsCounter();
 
+        RenderLifeCounter();
+
         Raylib.EndDrawing();
     }
 
@@ -186,6 +188,20 @@ public class FixedGameLoop
         int x = screenWidth - textWidth - fpsMargin;
         int y = fpsMargin;
         Raylib.DrawText($"FPS: {fps}", x, y, fpsFontSize, Color.Green);
+
+    }
+
+    private void RenderLifeCounter()
+    {
+        const int lifeFontSize = 20;
+        const int lifeMargin = 10;
+
+        int fps = Raylib.GetFPS();
+        int textWidth = Raylib.MeasureText($"LIFE: {Player.LifeComponent.CurrentLife}", lifeFontSize);
+
+        int x = lifeMargin;
+        int y = lifeMargin;
+        Raylib.DrawText($"LIFE: {Player.LifeComponent.CurrentLife}", x, y, lifeFontSize, Color.Green);
 
     }
 }

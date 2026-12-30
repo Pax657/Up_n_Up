@@ -22,9 +22,7 @@ namespace UpNUp.GameObjects.Levels
 
         private string[] currentDisplay;
         private Player player;
-
-        //Número de items existentes
-        private int totalItems = 2;
+        private ItemPool itemPool;
 
 
         public LevelGenerator(FixedGameLoop gl, Player _player)
@@ -32,6 +30,7 @@ namespace UpNUp.GameObjects.Levels
             displays = new Displays();
             gameLoop = gl;
             player = _player;
+            itemPool = new ItemPool(gl, _player);
 
             string[] nivelPrueba = displays.getDisplay(0, 0).getDisplay;
             
@@ -98,7 +97,7 @@ namespace UpNUp.GameObjects.Levels
                     if (lineaActual[j] == 'I')
                     {
                         //Se decide si creamos item o no
-                        int dado = Random.Shared.Next(0, 5);
+                        int dado = Random.Shared.Next(0, 4);
                         if(dado == 1)
                         {
                             item = GenerateRandomItem(new Vector2(j * casillaMedida, i * casillaMedida));
@@ -110,17 +109,7 @@ namespace UpNUp.GameObjects.Levels
 
         private Item GenerateRandomItem(Vector2 pos)
         {
-            int dado = Random.Shared.Next(1, totalItems+1);
-
-            switch (dado)
-            {
-                case 1:
-                    return new Item01(gameLoop, player, pos);
-                case 2:
-                    return new Item02(gameLoop, player, pos);
-                default:
-                    return new Item01(gameLoop, player, pos);
-            }
+            return itemPool.getRandomItem(pos);
         }
 
         public List<Enemy> getEnemies()

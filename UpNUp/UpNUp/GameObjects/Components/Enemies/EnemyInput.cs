@@ -28,7 +28,7 @@ public class EnemyInput : AGameObjectComponent, IInputComponent
 
         char[] lineBelow = currentDisplay[casillaY + 1].ToCharArray();
 
-        if (casillaX > 34) // Si llega al borde derecho, cambia de dirección
+        if (casillaX > 33) // Si llega al borde derecho, cambia de dirección
         {
             MoveDirection = -1f; // Mueve hacia la izquierda       
         }

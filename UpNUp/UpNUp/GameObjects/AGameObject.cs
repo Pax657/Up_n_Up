@@ -45,10 +45,6 @@ public class AGameObject : IGameObject
         IsActive = false;
     }
 
-    public void Reset()
-    {
-        //throw new NotImplementedException();
-    }
 
     //los límites del cuerpo del personaje
     public Rectangle Bounds

@@ -7,7 +7,6 @@ namespace UpNUp.GameObjects;
 public interface IGameObject
 {
     public bool IsActive { get; set; }
-    public void Reset();
     public void Initialize();
     public void Destroy();
     public void Input();
