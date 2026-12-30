@@ -89,10 +89,7 @@ public class FixedGameLoop
         //NIVEL ACTUAL
         currentLevel = levelGenerator.getCurrentDisplay();
 
-        Raylib.InitAudioDevice();
-        bgMusic = Raylib.LoadSound("Assets/music.mp3");
-
-        Raylib.PlaySound(bgMusic);
+        SoundManager.Instance.playMusic();
     }
 
     private void AddGameObject(IGameObject obj)

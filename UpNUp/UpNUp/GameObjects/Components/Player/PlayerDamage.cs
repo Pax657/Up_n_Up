@@ -28,8 +28,8 @@ public class PlayerDamage : AGameObjectComponent, IDamageComponent
         
         DealDamage(target.LifeComponent);
         move.Bounce(target.InputComponent.bounceForce);
-        return true;
-        
+        if(!target.LifeComponent.IsDead()) SoundManager.Instance.playHitEnemy();
+        return true;   
     }
 
     public void DealDamage(LifeComponent targetLife)

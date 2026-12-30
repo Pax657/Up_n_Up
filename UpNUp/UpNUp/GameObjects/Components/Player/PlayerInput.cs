@@ -35,7 +35,8 @@ public class PlayerInput : AGameObjectComponent, IInputComponent
         MoveDirection = direction;
 
         if (Raylib.IsKeyPressed(KeyboardKey.Space))
-        { 
+        {
+            SoundManager.Instance.playJump();
             JumpPressed = true;
         }
 

@@ -18,7 +18,7 @@ public class FlyEnemy : Enemy
         InputComponent = new FlyEnemyInput(this, currentDisplay); //lee el input del enemigo
         MoveComponent = new PlayerMovement(position, Speed, JumpForce, gravity, 0, this); //lee el input y aplica el movimiento al enemigo
         RenderComponent = new CubeRender(this, Raylib_cs.Color.Yellow); //renderiza al enemigo en la pantalla
-        LifeComponent = new LifeComponent(-1, this);
+        LifeComponent = new LifeComponent(100000, this);
         DamageComponent = new EnemyDamage(1, this);
     }
 }

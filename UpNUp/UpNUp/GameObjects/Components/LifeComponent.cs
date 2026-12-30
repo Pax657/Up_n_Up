@@ -1,4 +1,5 @@
 ﻿using Raylib_cs;
+using UpNUp.GameObjects.Characters.Enemies;
 
 namespace UpNUp.GameObjects.Components;
 
@@ -26,6 +27,7 @@ public class LifeComponent : AGameObjectComponent
 
         CurrentLife = Math.Max(0, CurrentLife - amount);
         if (IsDead()) Owner.Destroy();
+        if (IsDead() && Owner is Enemy) SoundManager.Instance.playKillEnemy();
         else MakeInvulnerable(InvulnerabilityTime);
     }
 
