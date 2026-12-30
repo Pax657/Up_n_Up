@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using UpNUp.GameObjects.Components.Interfaces;
 
-namespace UpNUp.GameObjects.Components;
+namespace UpNUp.GameObjects.Components.Player;
 
 public class PlayerDamage : AGameObjectComponent, IDamageComponent
 {

@@ -90,6 +90,9 @@ namespace UpNUp.GameObjects.Levels
                     if (lineaActual[j] == 'E')
                     {
                         Enemies.Add(new BasicEnemy(new Vector2(j * casillaMedida, i * casillaMedida), gameLoop, currentDisplay));
+                    } else if (lineaActual[j] == 'F')
+                    {
+                        Enemies.Add(new FlyEnemy(new Vector2(j * casillaMedida, i * casillaMedida), gameLoop, currentDisplay));
                     }
 
                     if (lineaActual[j] == 'I')
@@ -137,11 +140,9 @@ namespace UpNUp.GameObjects.Levels
 
         public void Render()
         {
-            foreach (var p in Platforms) p.Render();
-            if (item != null)
-            {
-                if (item.IsActive) item.Render();
-            }        
+            foreach (var p in Platforms) p.Render();     
+
+            if (item != null && item.IsActive) item.Render();
         }
 
         //Mover a Torre

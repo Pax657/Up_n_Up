@@ -6,7 +6,7 @@ using System.Runtime.Intrinsics.X86;
 using System.Text;
 using UpNUp.GameObjects.Components.Interfaces;
 
-namespace UpNUp.GameObjects.Components;
+namespace UpNUp.GameObjects.Components.Player;
 //Vamos a leer del teclado y venir con la información de movimiento y salto para el PlayerMovement
 public class PlayerInput : AGameObjectComponent, IInputComponent
 {
