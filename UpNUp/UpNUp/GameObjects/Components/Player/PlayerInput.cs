@@ -18,6 +18,7 @@ public class PlayerInput : AGameObjectComponent, IInputComponent
     public float MoveDirection { get; set; } //esto se va a leer en el PlayerMovement
     public bool JumpPressed { get; set; } //esto se va a leer en el PlayerMovement
     public bool JumpKeyDown { get; set; }
+    public float bounceForce { get; } = 0;
 
     public void Input()
     {

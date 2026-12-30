@@ -27,7 +27,7 @@ public class PlayerDamage : AGameObjectComponent, IDamageComponent
         if (!falling && !stomp) return false;
         
         DealDamage(target.LifeComponent);
-        move.Bounce(400);
+        move.Bounce(target.InputComponent.bounceForce);
         return true;
         
     }

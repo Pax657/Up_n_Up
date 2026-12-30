@@ -17,6 +17,8 @@ public class FixedGameLoop
 
     private string[] currentLevel;
 
+    Sound bgMusic;
+
     public int ScreenWidth => screenWidth; //para poder acceder al valor sin modificarlo
 
     //Lista para los gameobjects y no tener que llamar uno a uno
@@ -86,6 +88,11 @@ public class FixedGameLoop
         
         //NIVEL ACTUAL
         currentLevel = levelGenerator.getCurrentDisplay();
+
+        Raylib.InitAudioDevice();
+        bgMusic = Raylib.LoadSound("Assets/music.mp3");
+
+        Raylib.PlaySound(bgMusic);
     }
 
     private void AddGameObject(IGameObject obj)
@@ -157,7 +164,7 @@ public class FixedGameLoop
         int offset = 0;
 
         //Con qué altitud empieza el jugador en el nuevo nivel
-        int extraJump = 80;
+        int extraJump = 60;
 
         if (Player.MoveComponent.Position.Y <= offset)
         {

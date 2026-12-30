@@ -1,0 +1,173 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace UpNUp.GameObjects.Levels
+{
+    internal class Displays
+    {
+        //Una clase que se dedica a guardar todas las cadenas de todos los niveles según su nivel de dificultad
+        private List<LevelDisplay> displaysLevel0 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel1 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel2 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel3 { get; } = new List<LevelDisplay>();
+        private List<LevelDisplay> displaysLevel4 { get; } = new List<LevelDisplay>();
+
+
+        public Displays()
+        {
+            displaysLevel0.Add(new LevelDisplay(display0_0));
+            displaysLevel0.Add(new LevelDisplay(display0_1));
+            displaysLevel0.Add(new LevelDisplay(display0_2));
+        }
+
+        public LevelDisplay getRandomDisplay(int dificultad)
+        {
+            int dado;
+            string[] returnValue;
+
+            switch (dificultad)
+            {
+                case 0:
+                    dado = Random.Shared.Next(0, displaysLevel0.Count);
+                    if (displaysLevel0[dado] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    returnValue = displaysLevel0[dado];
+                    displaysLevel0.RemoveAt(dado);
+
+                    return displaysLevel0[dado];                
+
+                case 1:
+                    dado = Random.Shared.Next(0, displaysLevel1.Count);
+                    if (displaysLevel1[dado] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel1[dado];
+                case 2:
+                    dado = Random.Shared.Next(0, displaysLevel2.Count);
+                    if (displaysLevel2[dado] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel2[dado];
+                case 3:
+                    dado = Random.Shared.Next(0, displaysLevel3.Count);
+                    if (displaysLevel3[dado] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel3[dado];
+                case 4:
+                    dado = Random.Shared.Next(0, displaysLevel4.Count);
+                    if (displaysLevel4[dado] == null) throw new IndexOutOfRangeException("El nivel que buscas no existe");
+
+                    return displaysLevel4[dado];
+                default:
+                    return displaysLevel0[0];
+            }
+        }
+      
+
+        //El primer número indica el nivel de dificultad, el segundo el id del display
+        //De este modo, el display número 5 del nivel de dificultad 3 sería así: display3_5
+        private string[] display0_0 = 
+        ["000000000000000000000000000000000000",
+        "0PPPPP000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000PPPPP0000000000",
+        "000000000000000000000000000000000000",
+        "000000000000PPPPPP000000000000000000",
+        "000000000000000000000000000000000000",
+        "00000E000000000000000PP00000F000P000",
+        "0000PPPPP000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "00000000000000000000PPPPPPP000000000",
+        "000PPPPP0000000000000000000000000000",
+        "000000000000000000000I00000000000000",
+        "0000000000000000000PPPPP000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "0000000000000000000000000000000E0000",
+        "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP"];
+
+        private string[] display0_1 =
+        ["000000000000PPPPPPPPPPPPPPPPPPPPPPPP",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "PPPPPPPP000000000000000000PPPP000000",
+        "0000000000000000000000000000000000P0",
+        "00000000000000PPPPP00000000000000000",
+        "0000000000000000000000000000000P0000",
+        "000000000000000000000000000000000000",
+        "0000000000000000000000000000000000P0",
+        "000000000000000000000000000000000000",
+        "0000000000000000000000000000000P0000",
+        "000000000000000000000000000P00000000",
+        "PPPPPPPPPPPPPPPPPPP00000000000000000",
+        "0000000000000000000000PP000000000000",
+        "00E000000000000000000000000000000000",
+        "PPPPPPPPPPPPPPPPPPP00000000000000000",
+        "000000000000000000000000000000000000",
+        "00000000000000000000000PPPPPPPP00000",
+        "000000000000000000000000000000000000",
+        "0000000000000000000000000000000000E0",
+        "000000000000000000000000000000PPPPPP",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP"];
+
+        private string[] display0_2 =
+        ["PPPPPPP0000000000000000000000PPPPPPP",
+        "000000000000000000E00000000000000000",
+        "000000000PPPPPPPPPPPPPPPPPP000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "PPPPPPP0000000000000000000000PPPPPPP",
+        "000000000000000000000000000000000000",
+        "000000000E0000000000000000E000000000",
+        "000000000PPPPPPPPPPPPPPPPPP000000000",
+        "000000000000000000000000000000000000",
+        "0I0000000000000000000000000000000000",
+        "PPPPPPP0000000000000000000000PPPPPPP",
+        "000000000000000000000000000000000000",
+        "0000000000000000E0000000000000000000",
+        "000000000PPPPPPPPPPPPPPPPPP000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "PPPPPPP0000000000000000000000PPPPPPP",
+        "000000000000000000000000000000000000",
+        "000000000000000000E00000000000000000",
+        "000000000PPPPPPPPPPPPPPPPPP000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP"];
+
+        private string[] display_plantilla =
+        ["000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "000000000000000000000000000000000000",
+        "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP"];
+
+    }
+}

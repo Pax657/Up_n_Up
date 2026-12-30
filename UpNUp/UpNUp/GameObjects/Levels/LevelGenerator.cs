@@ -32,7 +32,7 @@ namespace UpNUp.GameObjects.Levels
             player = _player;
             itemPool = new ItemPool(gl, _player);
 
-            string[] nivelPrueba = displays.getDisplay(0, 0).getDisplay;
+            string[] nivelPrueba = displays.getRandomDisplay(0).getDisplay;
             
             currentDisplay = nivelPrueba;
             createLevel(nivelPrueba);
@@ -44,9 +44,8 @@ namespace UpNUp.GameObjects.Levels
             Enemies.Clear();
             
             if(item!=null) item.Destroy();
-
-            int dado = Random.Shared.Next(0, 2);
-            createLevel(displays.getDisplay(dado, difficulty).getDisplay);
+            
+            createLevel(displays.getRandomDisplay(difficulty).getDisplay);
         }
 
         public void createLevel(string[] nivel)

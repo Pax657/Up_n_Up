@@ -12,6 +12,7 @@ public class EnemyInput : AGameObjectComponent, IInputComponent
 
     private String[] currentDisplay { get; set; }
     public bool JumpKeyDown { get; set; }
+    public float bounceForce { get; } = 400;
 
     public EnemyInput(AGameObject owner, String[] _currentDisplay) : base(owner)
     {
