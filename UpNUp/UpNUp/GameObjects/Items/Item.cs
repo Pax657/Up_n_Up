@@ -23,7 +23,7 @@ public abstract class Item : AGameObject
     public bool ObtainItem(Player target)
     {
         if (target == null) return false;
-        if (!Raylib.CheckCollisionRecs(Bounds, target.Bounds)) return false;
+        if (!Raylib.CheckCollisionRecs(HitBoxComponent.Bounds(), target.HitBoxComponent.Bounds())) return false;
 
         boostPlayer();
         Destroy();

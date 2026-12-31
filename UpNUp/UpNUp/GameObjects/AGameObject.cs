@@ -12,6 +12,7 @@ public class AGameObject : IGameObject
     public IDamageComponent DamageComponent { get; set; }
     public LifeComponent LifeComponent { get; set; }
     public FixedGameLoop Parent { get; private set; }
+    public HitBoxComponent HitBoxComponent { get; set; }
     public bool IsActive { get; set; } = true;
     public AGameObject(FixedGameLoop parent)
     {
@@ -43,16 +44,5 @@ public class AGameObject : IGameObject
     public void Destroy()
     {
         IsActive = false;
-    }
-
-
-    //los límites del cuerpo del personaje
-    public Rectangle Bounds
-    {
-        get
-        {
-            var m = MoveComponent;
-            return new Rectangle(m.Position.X, m.Position.Y, m.Size, m.Size);
-        }
     }
 }

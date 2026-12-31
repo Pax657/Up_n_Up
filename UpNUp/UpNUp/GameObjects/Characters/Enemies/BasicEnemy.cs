@@ -18,5 +18,6 @@ public class BasicEnemy : Enemy
         RenderComponent = new CubeRender(this, Raylib_cs.Color.Red); //renderiza al enemigo en la pantalla
         LifeComponent = new LifeComponent(2, this);
         DamageComponent = new EnemyDamage(1, this);
+        HitBoxComponent = new HitBoxComponent(MoveComponent, 30, 30);
     }
 }

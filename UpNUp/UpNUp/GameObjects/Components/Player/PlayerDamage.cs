@@ -18,11 +18,11 @@ public class PlayerDamage : AGameObjectComponent, IDamageComponent
     {
         var move = Owner.MoveComponent;
         if (move is null || target.LifeComponent is null) return false; //si no tiene vida, ignora
-        if(!Raylib.CheckCollisionRecs(Owner.Bounds, target.Bounds)) return false; //si no colisionan, ignorar
+        if(!Raylib.CheckCollisionRecs(Owner.HitBoxComponent.Bounds(), target.HitBoxComponent.Bounds())) return false; //si no colisionan, ignorar
 
         bool falling = move.VelocityY > 0;
-        float feet = Owner.Bounds.Y + Owner.Bounds.Height; //la parte de abajo del personaje
-        bool stomp = feet <= target.Bounds.Y + target.Bounds.Height / 2; //solo la mitad de arriba
+        float feet = Owner.HitBoxComponent.Bounds().Y + Owner.HitBoxComponent.Bounds().Height; //la parte de abajo del personaje
+        bool stomp = feet <= target.HitBoxComponent.Bounds().Y + target.HitBoxComponent.Bounds().Height / 2; //solo la mitad de arriba
 
         if (!falling && !stomp) return false;
         

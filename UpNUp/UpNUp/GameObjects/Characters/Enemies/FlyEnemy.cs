@@ -20,5 +20,6 @@ public class FlyEnemy : Enemy
         RenderComponent = new CubeRender(this, Raylib_cs.Color.Yellow); //renderiza al enemigo en la pantalla
         LifeComponent = new LifeComponent(100000, this);
         DamageComponent = new EnemyDamage(1, this);
+        HitBoxComponent = new HitBoxComponent(MoveComponent, 30, 30);
     }
 }

@@ -93,7 +93,7 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
     private bool Overlaps(Platform platform)
     {
         var b = platform.Bounds; //vamos a comprobar estar dentro de la plataforma
-        return (Position.X < b.X + b.Width) && (Position.X + size > b.X) && (Position.Y < b.Y + b.Height) && (Position.Y + size > b.Y);
+        return (Position.X < b.X + b.Width) && (Position.X + Owner.HitBoxComponent.width > b.X) && (Position.Y < b.Y + b.Height) && (Position.Y + Owner.HitBoxComponent.height > b.Y);
     }
 
     private void HorizontalCollision(float velocityX)
@@ -103,9 +103,10 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
             if (!Overlaps(platform)) continue;
 
             var b = platform.Bounds;
+
             if (velocityX > 0) //de izquierda a derecha, nos pegamos a izquierda
             {
-                Position = new Vector2(b.X - size, Position.Y);
+                Position = new Vector2(b.X - Owner.HitBoxComponent.width, Position.Y);
             }
             else if (velocityX < 0) //de derecha a izquierda, nos pegamos a derecha
             {
@@ -114,7 +115,7 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
         }
 
         //colisiones con el tamaño de la pantalla
-        float maxX = Owner.Parent.ScreenWidth - size;
+        float maxX = Owner.Parent.ScreenWidth - Owner.HitBoxComponent.width;
         Position = new Vector2(Math.Clamp(Position.X, 0, maxX), Position.Y);
     }
 
@@ -130,7 +131,7 @@ public class PlatformerMovement : AGameObjectComponent, IMoveComponent
 
             if (velocityY > 0) //si caemos, aterrizamos encima
             {
-                Position = new Vector2(Position.X, b.Y - size);
+                Position = new Vector2(Position.X, b.Y - Owner.HitBoxComponent.height);
                 IsGrounded = true;
                 currentExtraJumps = ExtraJumps;
             }

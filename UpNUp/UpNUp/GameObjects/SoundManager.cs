@@ -31,7 +31,7 @@ public sealed class SoundManager
 
     public void playMusic()
     {
-        Raylib.PlaySound(music);
+        //Raylib.PlaySound(music);
     }
 
     public void playJump()

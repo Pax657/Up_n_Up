@@ -19,7 +19,7 @@ public class EnemyDamage : AGameObjectComponent, IDamageComponent
     public bool TryDealDamage(AGameObject target)
     {
         if(target.LifeComponent is null) return false;
-        if(!Raylib.CheckCollisionRecs(Owner.Bounds, target.Bounds)) return false;
+        if(!Raylib.CheckCollisionRecs(Owner.HitBoxComponent.Bounds(), target.HitBoxComponent.Bounds())) return false;
 
         DealDamage(target.LifeComponent);
         return true;
