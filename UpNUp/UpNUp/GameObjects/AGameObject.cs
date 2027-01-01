@@ -52,7 +52,7 @@ public class AGameObject : IGameObject
         get
         {
             var m = MoveComponent;
-            return new Rectangle(m.Position.X, m.Position.Y, m.Size, m.Size);
+            return new Rectangle(m.Position.X, m.Position.Y, m.Size.X, m.Size.Y);
         }
     }
 }

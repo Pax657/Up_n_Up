@@ -6,7 +6,7 @@ public interface IMoveComponent
 {
     public Vector2 Position { get; set; }
     public float Speed { get; }
-    public float Size { get; }
+    public Vector2 Size { get; }
     public float VelocityY { get; }
     void Bounce(float force);
 

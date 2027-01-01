@@ -13,7 +13,7 @@ public abstract class Item : AGameObject
     public Item(FixedGameLoop parent, Player _player, Vector2 position) : base(parent)
     { 
         player = _player;
-        MoveComponent = new PlayerMovement(position, 0, 0, 0, 0, this);
+        MoveComponent = new PlayerMovement(position, new Vector2(30, 30), 0, 0, 0, 0, this);
         RenderComponent = new CubeRender(this, Raylib_cs.Color.Purple); //renderiza al enemigo en la pantalla
         LifeComponent = new LifeComponent(1, this);
 

@@ -18,6 +18,6 @@ public class CubeRender : AGameObjectComponent, IRenderComponent
     {
         if (Owner.MoveComponent is null) return; //verificamos que el MoveComponent existe
         Vector2 pos = Owner.MoveComponent.Position;
-        Raylib.DrawRectangle((int)pos.X, (int)pos.Y, (int)Owner.MoveComponent.Size, (int)Owner.MoveComponent.Size, color);
+        Raylib.DrawRectangle((int)pos.X, (int)pos.Y, (int)Owner.MoveComponent.Size.X, (int)Owner.MoveComponent.Size.Y, color);
     }
 }

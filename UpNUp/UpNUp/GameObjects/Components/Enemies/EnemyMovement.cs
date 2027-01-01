@@ -7,5 +7,5 @@ namespace UpNUp.GameObjects.Components.Enemies;
 
 public class EnemyMovement : PlatformerMovement
 {
-    public EnemyMovement(Vector2 position, float speed, float jumpForce, float gravity, int extraJumps, AGameObject owner) : base(position, speed, jumpForce, gravity, 0, owner) { }
+    public EnemyMovement(Vector2 position, Vector2 size, float speed, float jumpForce, float gravity, int extraJumps, AGameObject owner) : base(position, size, speed, jumpForce, gravity, 0, owner) { }
 }

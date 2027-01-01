@@ -9,6 +9,8 @@ public class Player : AGameObject
 {
     public float Speed { get; set; } = 300;
     public float JumpForce { get; set; } = 600;
+    public float SizeX { get; set; } = 30;
+    public float SizeY { get; set; } = 30;
     private float gravity = 1500;
     private int extraJumps { get; set; } = 2;
     private int maxLife { get; set; } = 1;
@@ -17,7 +19,7 @@ public class Player : AGameObject
     public Player(Vector2 position, FixedGameLoop parent) : base(parent)
     {
         InputComponent = new PlayerInput(this); //lee el input del jugador
-        MoveComponent = new PlayerMovement(position, Speed, JumpForce, gravity, extraJumps, this); //lee el input y aplica el movimiento al jugador
+        MoveComponent = new PlayerMovement(position, new Vector2(SizeX, SizeY), Speed, JumpForce, gravity, extraJumps, this); //lee el input y aplica el movimiento al jugador
         RenderComponent = new SpriteRender(this, Raylib_cs.Color.Blue, "assets/ole.png"); //renderiza al jugador en la pantalla
         LifeComponent = new LifeComponent(maxLife, this);
         DamageComponent = new PlayerDamage(maxDamage, this);
@@ -53,17 +55,17 @@ public class Player : AGameObject
 
     public void TemporalSpeedBoost(float howMuch)
     {
-        MoveComponent = new PlayerMovement(this.MoveComponent.Position, Speed += howMuch, JumpForce, gravity, extraJumps, this);
+        MoveComponent = new PlayerMovement(this.MoveComponent.Position, new Vector2(SizeX, SizeY), Speed += howMuch, JumpForce, gravity, extraJumps, this);
     }
 
     public void TemporalJumpForceBoost(float howMuch)
     {
-        MoveComponent = new PlayerMovement(this.MoveComponent.Position, Speed, JumpForce += howMuch, gravity, extraJumps, this);
+        MoveComponent = new PlayerMovement(this.MoveComponent.Position, new Vector2(SizeX, SizeY), Speed, JumpForce += howMuch, gravity, extraJumps, this);
     }
 
     public void TemporalExtraJumpsBoost(int howMuch)
     {
-        MoveComponent = new PlayerMovement(this.MoveComponent.Position, Speed, JumpForce, gravity, extraJumps += howMuch, this);
+        MoveComponent = new PlayerMovement(this.MoveComponent.Position, new Vector2(SizeX, SizeY), Speed, JumpForce, gravity, extraJumps += howMuch, this);
     }
 
     public void TemporalMaxLifeBoost(int howMuch)
@@ -81,7 +83,7 @@ public class Player : AGameObject
     public void ResetPlayer()
     {
         InputComponent = new PlayerInput(this); //lee el input del jugador
-        MoveComponent = new PlayerMovement(this.MoveComponent.Position, Speed, JumpForce, gravity, extraJumps, this); //lee el input y aplica el movimiento al jugador
+        MoveComponent = new PlayerMovement(this.MoveComponent.Position, new Vector2(SizeX, SizeY), Speed, JumpForce, gravity, extraJumps, this); //lee el input y aplica el movimiento al jugador
         RenderComponent = new CubeRender(this, Raylib_cs.Color.Blue); //renderiza al jugador en la pantalla
         LifeComponent = new LifeComponent(maxLife, this);
         DamageComponent = new PlayerDamage(maxDamage, this);
